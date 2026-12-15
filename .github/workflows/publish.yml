@@ -36,8 +36,8 @@ jobs:
           python - <<'PY'
           import hashlib,zipfile
           from pathlib import Path
-          p=Path('public_calendar_relay_v4.zip')
-          assert hashlib.sha256(p.read_bytes()).hexdigest()=='a3c39b9a373e6070fcfb6250bcba9c18e5da5b42627a4f5c3c35ed32e46e483b'
+          p=Path('public_calendar_relay_v5.zip')
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='60ff5087d2f67b149a635b1f8dc2325625b530ee54242df8d4a8e7d08fa68937'
           with zipfile.ZipFile(p) as archive: archive.extractall()
           PY
       - uses: actions/setup-python@v6
