@@ -35,7 +35,7 @@ def refresh(output,browser_factory=OfficialBrowser,get=c.fetch,observed=None,pub
         def retrieve(url):
             try:data=get(url)
             except c.SourceUnavailable:
-                if url.startswith('https://www.bls.gov/'):data=browser.fetch(url)
+                if url.startswith('https://www.bls.gov/') or url==c.urls_for(datetime.now(c.ET).date(),datetime.now(c.ET).date())['dol']:data=browser.fetch(url)
                 else:raise
             result=checked_optional(url,data)
             print(json.dumps(dict(kind='PUBLIC_SOURCE_CAPTURE',url=url,sha256=c.sha(result),bytes=len(result),
