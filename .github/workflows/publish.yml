@@ -36,8 +36,8 @@ jobs:
           python - <<'PY'
           import hashlib,zipfile
           from pathlib import Path
-          p=Path('public_calendar_relay_v5.zip')
-          assert hashlib.sha256(p.read_bytes()).hexdigest()=='60ff5087d2f67b149a635b1f8dc2325625b530ee54242df8d4a8e7d08fa68937'
+          p=Path('public_calendar_relay_v6.zip')
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='38606a12b9a73c8727f39de6e92f97c19b99d24a0e171bfcc8f0bac81d198ae6'
           with zipfile.ZipFile(p) as archive: archive.extractall()
           PY
       - uses: actions/setup-python@v6
@@ -54,7 +54,7 @@ jobs:
           from pathlib import Path
           p=Path('cloud_refresh.py')
           data=p.read_bytes()
-          assert hashlib.sha256(data).hexdigest()=='6f60fba943dd1e68dd618ca9a1aeb4123a910526edcbaecf24ed73199a2041e5'
+          assert hashlib.sha256(data).hexdigest()=='a83e2d82f12e962a9fddac91d5f432029ca3214dfc05bb8b60683c95797ced74'
           text=data.decode('utf-8')
           assert text.count('launch(headless=True)')==1
           text=text.replace('launch(headless=True)','launch(headless=False)')
@@ -67,7 +67,7 @@ jobs:
           PY
       - name: Verify optional-source driver
         run: |
-          python -c "import hashlib,pathlib; assert hashlib.sha256(pathlib.Path('cloud_refresh_v3.py').read_bytes().replace(b'\r\n',b'\n')).hexdigest()=='b9b0cfb69b40ebcdf59dbef63302b6c67081ee2904cb5f6cc4fec1e6a6e4eb05'"
+          python -c "import hashlib,pathlib; assert hashlib.sha256(pathlib.Path('cloud_refresh_v3.py').read_bytes().replace(b'\r\n',b'\n')).hexdigest()=='41d2199e982b5231bba07e0953ed1b044c72b835e396a26d3934bb98471e03da'"
           python -B cloud_refresh_v3.py --self-test
       - run: python -B -m unittest discover -s tests -v
       - name: Retrieve and independently validate official sources
